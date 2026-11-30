@@ -1,4 +1,4 @@
-// © يوسف الحمزي — 170477919+yswef@users.noreply.github.com
+// © يوسف الحمزي — yswefalhmzy@gmail.com
 import { request, bridgeAvailable, isAdminSession } from './bridge.mjs';
 const $ = selector => document.querySelector(selector);
 const bridge = window.yApexMotherBridge;
@@ -38,4 +38,4 @@ $('#login-form').addEventListener('submit',async event=>{event.preventDefault();
 $('#logout').addEventListener('click',async()=>{++generation;sessionView(false);$('#panel').replaceChildren();try{await request(bridge,'auth/logout',{method:'POST'});notice('تم تسجيل الخروج.');}catch{$('#logout').hidden=false;notice('تعذر إلغاء الجلسة على الخادم. تحقق من الاتصال وأعد المحاولة.');}});
 $('#navigation').addEventListener('click',event=>{const b=event.target.closest('button[data-view]');if(b&&loggedIn)render(b.dataset.view);});
 restore();
-// © يوسف الحمزي — 170477919+yswef@users.noreply.github.com
+// © يوسف الحمزي — yswefalhmzy@gmail.com

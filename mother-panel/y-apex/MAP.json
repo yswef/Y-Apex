@@ -11,37 +11,43 @@
       "sha256": "dbe5f7dc8649429a4552eef3ffd8a81569a0f812cd2006b047998ab07382195b"
     },
     {
+      "path": "assets/icon.png",
+      "after": [],
       "order": 2,
+      "sha256": "650a7a0460ca83e77875814c508bb7ec032ca3d779e39d6c6b52cb8ee6350cf9"
+    },
+    {
+      "order": 3,
       "path": "panel.css",
       "after": [],
       "sha256": "c894d314e6cb964f47e599adf920718f0b4c3778bd98640f203cd2b8cae4f1d5"
     },
     {
-      "order": 3,
+      "order": 4,
       "path": "bridge.mjs",
       "after": [],
       "sha256": "c96dc346754013b844f61ed06df2b08b30e7b2ee85956be733fbc60ed396971c"
     },
     {
-      "order": 4,
+      "order": 5,
       "path": "panel.mjs",
       "after": [
         "bridge.mjs"
       ],
-      "sha256": "ce850645ae7b11fceee8e18b28d729baa00958bd0c6dacb812f2b4eef9e538c4"
-    },
-    {
-      "order": 5,
-      "path": "index.html",
-      "after": [
-        "assets/icon.svg",
-        "panel.css",
-        "panel.mjs"
-      ],
-      "sha256": "84d1e1599ee496ee68f403121e713c87055b9f088067a1d09e4b590d464a69fa"
+      "sha256": "71e86b6602f2fc1d9e4e723a4d6d3d94ac113df2d98c34da4928044f579c0fd6"
     },
     {
       "order": 6,
+      "path": "index.html",
+      "after": [
+        "assets/icon.png",
+        "panel.css",
+        "panel.mjs"
+      ],
+      "sha256": "18bb9e11bf901afadd444e3ae2f18953ca852df7de2d0f7c68c5c7f28833c339"
+    },
+    {
+      "order": 7,
       "path": "bridge.test.mjs",
       "after": [
         "bridge.mjs"
@@ -49,22 +55,22 @@
       "sha256": "17d51b098b65bca2e1509d40f2e18d0f185369ad5011fbc57cbb1cf8c8b18246"
     },
     {
-      "order": 7,
+      "order": 8,
       "path": "MOTHER_PANEL_HANDOFF.md",
       "after": [],
-      "sha256": "d6a6ad951afe101a1cc9c239602aa74c4a56854b7eed5b0acda9e303faf2f882"
-    },
-    {
-      "order": 8,
-      "path": "app.json",
-      "after": [
-        "assets/icon.svg",
-        "MOTHER_PANEL_HANDOFF.md"
-      ],
-      "sha256": "c8fcaf0e8192f2438306f0590dcfe70f97bca0a0eb3fafd5f328994a57c43795"
+      "sha256": "8f802ac6824936cd2674cb98fe4319c5dae4cfd9d5e6ab7c7ba264dd6ff83d07"
     },
     {
       "order": 9,
+      "path": "app.json",
+      "after": [
+        "assets/icon.png",
+        "MOTHER_PANEL_HANDOFF.md"
+      ],
+      "sha256": "d3f369cd9cb9a7d8b77ec79c83a24e46808b58212402e124dd7cca0aa78a0676"
+    },
+    {
+      "order": 10,
       "path": "verify_map.py",
       "after": [],
       "sha256": "8e900039dc1352bbfd047f06ed3c645b70d8f22e65ed2cd58fc3f67b125ab798"

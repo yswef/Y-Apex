@@ -6,13 +6,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="dark">
   <title>Y-Apex | معاينة الواجهة</title>
+  <link rel="icon" href="icon.png" type="image/png">
   <link rel="stylesheet" href="style.css">
   <script type="module" src="app.mjs"></script>
 </head>
 <body>
   <section id="entry" class="entry">
     <div class="login-card" dir="rtl">
-      <div class="login-brand"><div class="brand-mark">Y</div><div><strong>Y-Apex</strong><span>مراقبة الشبكة</span></div></div>
+      <div class="login-brand"><img class="brand-mark" src="icon.png" alt="" width="48" height="48"><div><strong>Y-Apex</strong><span>مراقبة الشبكة</span></div></div>
       <div id="login-screen">
         <p class="eyebrow">مرحباً بك مجدداً</p>
         <h1>تسجيل الدخول</h1>
@@ -54,7 +55,7 @@
   </section>
   <div id="app" class="shell" hidden>
     <aside class="sidebar" aria-label="التنقل الرئيسي">
-      <div class="sidebar-brand"><div class="brand-mark small">Y</div><div class="brand-copy"><strong>Y-Apex</strong><span>NETWORK SECURITY</span></div></div>
+      <div class="sidebar-brand"><img class="brand-mark small" src="icon.png" alt="" width="38" height="38"><div class="brand-copy"><strong>Y-Apex</strong><span>NETWORK SECURITY</span></div></div>
       <p class="nav-caption">WORKSPACE</p>
       <nav id="nav" aria-label="الأقسام">
         <button data-page="activity" aria-label="نشاط الشبكة" class="nav-item active"><span class="nav-icon">◉</span><span>نشاط الشبكة</span></button>
@@ -72,7 +73,7 @@
     <main class="main">
       <header class="topbar"><div class="breadcrumb"><span>Y-Apex</span><span class="slash">/</span><strong id="crumb">نشاط الشبكة</strong></div><div class="top-actions"><span class="preview-pill"><span class="status-dot"></span> بيانات تجريبية</span><button id="logout" class="button subtle">خروج</button></div></header>
       <div class="content" id="content" dir="rtl">
-        <div class="demo-banner"><span>ⓘ</span><p><strong>معاينة تفاعلية</strong> · هذه بيانات توضيحية، وليست اتصالات جهازك. لا توجد خدمة أو تغييرات على جدار الحماية.</p><span id="role-label">وضع المستخدم</span></div>
+        <div class="demo-banner"><span>ⓘ</span><p><strong>معاينة تفاعلية</strong> · هذه بيانات توضيحية، وليست اتصالات جهازك. المعاينة غير متصلة بالخدمة ولا تغيّر جدار الحماية.</p><span id="role-label">وضع المستخدم</span></div>
         <div id="page"></div>
       </div>
     </main>

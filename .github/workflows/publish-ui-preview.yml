@@ -1,0 +1,71 @@
+# © ENG.YSWEF — 170477919+yswef@users.noreply.github.com
+name: Publish Windows UI preview
+on:
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Pre-release tag, e.g. v0.2.0-ui-preview.1'
+        required: true
+        type: string
+      ci_run_id:
+        description: 'Successful CI run ID for this exact commit'
+        required: true
+        type: string
+permissions:
+  contents: read
+  actions: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: read
+    steps:
+      - uses: actions/checkout@v7
+      - name: Verify source and obtain the tested preview
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+          CI_RUN_ID: ${{ inputs.ci_run_id }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          [[ "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+-ui-preview\.[0-9]+$ ]]
+          [[ "$CI_RUN_ID" =~ ^[0-9]+$ ]]
+          test "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$CI_RUN_ID" --jq .head_sha)" = "$GITHUB_SHA"
+          test "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$CI_RUN_ID" --jq .status)" = completed
+          test "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$CI_RUN_ID" --jq .conclusion)" = success
+          test "$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$CI_RUN_ID" --jq .name)" = CI
+          python3 mother-panel/y-apex/verify_map.py
+          mkdir -p release-assets preview
+          gh run download "$CI_RUN_ID" --name Y-Apex-UI-Preview-win-x64 --dir preview
+          test -f preview/YApex.UI.exe
+          test -f preview/web/index.html
+          test -f mother-panel/Y-Apex-Mother-Panel.zip
+          (cd preview && zip -q -r ../release-assets/Y-Apex-UI-Preview-win-x64.zip .)
+          cp mother-panel/Y-Apex-Mother-Panel.zip release-assets/
+          (cd release-assets && sha256sum Y-Apex-UI-Preview-win-x64.zip Y-Apex-Mother-Panel.zip > SHA256SUMS.txt)
+      - name: Publish clearly labelled preview
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.tag }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          cat > release-notes.txt <<'NOTES'
+          # Y-Apex — معاينة واجهة Windows فقط
+
+          هذا إصدار تجريبي غير موقّع للمعاينة، وليس إصدار جدار الحماية الكامل. حمّل Y-Apex-UI-Preview-win-x64.zip وفك الضغط ثم شغّل YApex.UI.exe. يتطلب Microsoft Edge WebView2 Runtime على Windows x64. لم يُختبر تشغيله تفاعلياً على جهاز Windows؛ يفضل اختباره في جهاز افتراضي.
+
+          تسجيل الدخول وطلبات الحسابات والمزامنة والاتصالات الحقيقية وإدارة قواعد جدار الحماية غير مفعّلة في هذه المعاينة؛ البيانات توضيحية. لا تحتوي الحزمة على خدمة Windows أو مثبت ولا ينبغي اعتبارها حماية فعلية.
+
+          Y-Apex-Mother-Panel.zip هي حزمة لوحة Y-Apex الفرعية لتسليمها إلى اللوحة الأم وتحديثها، وليست اللوحة الأم نفسها. راجع MOTHER_PANEL_HANDOFF.md ومتطلبات الموافقة وصلاحيات المسؤول قبل الربط.
+
+          SHA256SUMS.txt يسمح بالتحقق من سلامة التنزيل فقط، وليس من هوية الناشر. لا يوجد توقيع رقمي لهذا البناء.
+          NOTES
+          gh release create "$TAG" \
+            release-assets/Y-Apex-UI-Preview-win-x64.zip \
+            release-assets/Y-Apex-Mother-Panel.zip \
+            release-assets/SHA256SUMS.txt \
+            --target "$GITHUB_SHA" --title "Y-Apex — Windows UI Preview $TAG" \
+            --prerelease --notes-file release-notes.txt

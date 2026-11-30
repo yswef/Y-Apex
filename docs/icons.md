@@ -6,3 +6,6 @@
 
 | الملف | المصدر | الرخصة |
 |---|---|---|
+
+## أيقونة Y-Apex الجديدة
+الأيقونة الملونة المختارة في `assets/icons/y-apex-new.png` مولدة بالذكاء الاصطناعي بناءً على طلب المطور. نسخة الواجهة `src/ui/icon.png` ونسخ Windows في `assets/icons/generated/app.png` و`assets/icons/generated/app.ico` مشتقة منها، وأيقونة بطاقة لوحة الأم في `mother-panel/y-apex/assets/icon.png`. تبقى SVG السابقة متاحة ولا تمثل مصدراً لهذا التصميم. يجب مراجعة استخدام الأيقونة ورخصتها قبل إصدار عام.
