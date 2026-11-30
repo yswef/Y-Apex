@@ -1,0 +1,48 @@
+<!doctype html>
+<!-- © يوسف الحمزي — 170477919+yswef@users.noreply.github.com -->
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="referrer" content="no-referrer">
+  <title>Y-Apex | لوحة الإدارة</title>
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="panel.css">
+  <script type="module" src="panel.mjs"></script>
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand"><img src="assets/icon.svg" alt="" width="42" height="42"><div><strong>Y-Apex</strong><small>لوحة الإدارة</small></div></div>
+      <p class="side-label">إدارة التطبيق</p>
+      <nav aria-label="أقسام اللوحة" id="navigation">
+        <button type="button" data-view="overview" class="active" aria-current="page">◈ <span>نظرة عامة</span></button>
+        <button type="button" data-view="requests">✉ <span>طلبات الحسابات</span></button>
+        <button type="button" data-view="users">◉ <span>المستخدمون</span></button>
+        <button type="button" data-view="devices">▣ <span>الأجهزة</span></button>
+        <button type="button" data-view="releases">⇧ <span>الإصدارات</span></button>
+        <button type="button" data-view="licenses">◇ <span>التراخيص</span></button>
+        <button type="button" data-view="settings">⚙ <span>الإعدادات والمتطلبات</span></button>
+        <button type="button" data-view="siblings">▦ <span>التطبيقات الأخرى</span></button>
+      </nav>
+      <div class="side-footer">Y-Apex <span>·</span> تطبيق سطح مكتب</div>
+    </aside>
+    <main>
+      <header class="topbar"><div><span class="muted">لوحة الأم / </span><strong id="page-title">نظرة عامة</strong></div><button id="logout" class="button" type="button" hidden>تسجيل الخروج</button></header>
+      <div class="content">
+        <div class="banner" role="status"><strong>وضع الاختبار فقط</strong><span>هذه اللوحة للقراءة فقط. يلزم فرض العزل في خدمة التطبيق؛ لا تعتمد على الواجهة لحماية جدار الحماية.</span></div>
+        <section id="connection-warning" class="warning" hidden><strong>الربط مع اللوحة الأم غير مكتمل</strong><p>يلزم تثبيت جسر اللوحة الأم الآمن وإعداد واجهة API الفعلية قبل استخدام الحسابات أو البيانات.</p></section>
+        <section id="login" class="login card" aria-labelledby="login-title">
+          <span class="badge">حسابات اللوحة الأم</span><h1 id="login-title">تسجيل دخول المسؤول</h1><p class="muted">استخدم حساب Y-Apex المخوّل من اللوحة الأم. لا تُخزن كلمة المرور في هذه الواجهة.</p>
+          <form id="login-form"><label for="email">البريد الإلكتروني</label><input id="email" name="email" type="email" autocomplete="username" required maxlength="254"><label for="password">كلمة المرور</label><input id="password" name="password" type="password" autocomplete="current-password" required maxlength="1024"><button id="submit" class="primary" type="submit">تسجيل الدخول</button></form>
+          <p class="footnote">يلزم اتصال آمن باللوحة الأم؛ لا يوجد دخول محلي أو بيانات تجريبية.</p>
+        </section>
+        <section id="panel" hidden aria-live="polite"></section>
+        <p id="message" class="message" role="status" aria-live="polite" hidden></p>
+      </div>
+    </main>
+  </div>
+</body>
+</html>
+<!-- © يوسف الحمزي — 170477919+yswef@users.noreply.github.com -->
