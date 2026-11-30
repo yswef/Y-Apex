@@ -1,0 +1,82 @@
+<!doctype html>
+<!-- © ENG.YSWEF — 170477919+yswef@users.noreply.github.com -->
+<html lang="ar">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Y-Apex | معاينة الواجهة</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.mjs"></script>
+</head>
+<body>
+  <section id="entry" class="entry">
+    <div class="login-card" dir="rtl">
+      <div class="login-brand"><div class="brand-mark">Y</div><div><strong>Y-Apex</strong><span>مراقبة الشبكة</span></div></div>
+      <div id="login-screen">
+        <p class="eyebrow">مرحباً بك مجدداً</p>
+        <h1>تسجيل الدخول</h1>
+        <p class="muted">أدخل بيانات حسابك للمتابعة إلى التطبيق.</p>
+        <div class="notice" role="status"><strong>خدمة الحسابات غير متصلة بعد</strong><br>هذه شاشة للمعاينة فقط. الحقول معطّلة، ولا تُدخل بيانات حسابك.</div>
+        <form id="login-form">
+          <label for="username">اسم المستخدم</label>
+          <input id="username" type="text" autocomplete="username" placeholder="اسم المستخدم" disabled>
+          <label for="password">كلمة المرور</label>
+          <input id="password" type="password" autocomplete="current-password" placeholder="كلمة المرور" disabled>
+          <button class="primary wide" type="submit" disabled>تسجيل الدخول <span aria-hidden="true">←</span></button>
+        </form>
+        <p class="auth-switch">ليس لديك حساب؟ <button type="button" id="show-request" class="text-button">طلب حساب جديد</button></p>
+      </div>
+      <div id="request-screen" hidden>
+        <p class="eyebrow">حساب جديد</p>
+        <h1>طلب إنشاء حساب</h1>
+        <p class="muted">بعد ربط الخدمة، سيُراجع المسؤول طلبك من لوحة التحكم قبل تفعيل حسابك. لن تتمكن من الدخول حتى تتم الموافقة.</p>
+        <div class="notice" role="status"><strong>استقبال الطلبات غير متاح بعد</strong><br>لم تُربط لوحة التحكم أو خدمة الحسابات؛ لا يمكن إرسال طلب حالياً.</div>
+        <form id="request-form">
+          <label for="request-name">اسم المستخدم المطلوب</label>
+          <input id="request-name" type="text" autocomplete="username" placeholder="اسم المستخدم" disabled>
+          <label for="request-email">البريد الإلكتروني</label>
+          <input id="request-email" type="email" autocomplete="email" placeholder="البريد الإلكتروني" disabled>
+          <label for="request-password">كلمة المرور</label>
+          <input id="request-password" type="password" autocomplete="new-password" placeholder="كلمة المرور" disabled>
+          <button class="primary wide" type="submit" disabled>إرسال طلب للمراجعة <span aria-hidden="true">←</span></button>
+        </form>
+        <p class="auth-switch">لديك حساب؟ <button type="button" id="show-login" class="text-button">العودة لتسجيل الدخول</button></p>
+      </div>
+      <div class="preview-entry">
+        <strong>استعراض التصميم فقط</strong>
+        <p class="tiny muted">لا ينشئ هذا الخيار جلسة أو حساباً، ولا يمنح صلاحيات.</p>
+        <label for="role">عرض الواجهة بصفتك</label>
+        <select id="role"><option value="user">مستخدم — معاينة</option><option value="admin">مسؤول — معاينة وضع الاختبار</option></select>
+        <button class="button preview-button" type="button" id="enter">فتح المعاينة التفاعلية</button>
+      </div>
+    </div>
+  </section>
+  <div id="app" class="shell" hidden>
+    <aside class="sidebar" aria-label="التنقل الرئيسي">
+      <div class="sidebar-brand"><div class="brand-mark small">Y</div><div class="brand-copy"><strong>Y-Apex</strong><span>NETWORK SECURITY</span></div></div>
+      <p class="nav-caption">WORKSPACE</p>
+      <nav id="nav" aria-label="الأقسام">
+        <button data-page="activity" aria-label="نشاط الشبكة" class="nav-item active"><span class="nav-icon">◉</span><span>نشاط الشبكة</span></button>
+        <button data-page="apps" aria-label="التطبيقات والقواعد" class="nav-item"><span class="nav-icon">▦</span><span>التطبيقات والقواعد</span></button>
+        <button data-page="usage" aria-label="الاستهلاك" class="nav-item"><span class="nav-icon">◫</span><span>الاستهلاك</span></button>
+        <button data-page="history" aria-label="سجل النشاط" class="nav-item"><span class="nav-icon">◷</span><span>سجل النشاط</span></button>
+        <button data-page="diagnostics" aria-label="الفحص التجريبي" class="nav-item" id="diagnostics-nav" hidden><span class="nav-icon">⌁</span><span>الفحص التجريبي</span></button>
+        <p class="nav-caption">GENERAL</p>
+        <button data-page="settings" aria-label="الإعدادات" class="nav-item"><span class="nav-icon">⚙</span><span>الإعدادات</span></button>
+        <button data-page="support" aria-label="دعم المطور" class="nav-item"><span class="nav-icon">♡</span><span>دعم المطور</span></button>
+        <button data-page="about" aria-label="حول التطبيق" class="nav-item"><span class="nav-icon">ⓘ</span><span>حول التطبيق</span></button>
+      </nav>
+      <div class="sidebar-foot"><span class="status-dot"></span><div><strong>وضع المعاينة</strong><small>غير متصل بالخدمة</small></div></div>
+    </aside>
+    <main class="main">
+      <header class="topbar"><div class="breadcrumb"><span>Y-Apex</span><span class="slash">/</span><strong id="crumb">نشاط الشبكة</strong></div><div class="top-actions"><span class="preview-pill"><span class="status-dot"></span> بيانات تجريبية</span><button id="logout" class="button subtle">خروج</button></div></header>
+      <div class="content" id="content" dir="rtl">
+        <div class="demo-banner"><span>ⓘ</span><p><strong>معاينة تفاعلية</strong> · هذه بيانات توضيحية، وليست اتصالات جهازك. لا توجد خدمة أو تغييرات على جدار الحماية.</p><span id="role-label">وضع المستخدم</span></div>
+        <div id="page"></div>
+      </div>
+    </main>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>
