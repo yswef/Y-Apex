@@ -2,14 +2,27 @@
   "app_id": 7,
   "name": "Y-Apex",
   "type": "desktop",
-  "developer": {"name": "يوسف الحمزي", "email": "170477919+yswef@users.noreply.github.com"},
+  "developer": {
+    "name": "يوسف الحمزي",
+    "email": "yswefalhmzy@gmail.com"
+  },
   "description": "لوحة إدارة لتطبيق Y-Apex لمراقبة نشاط الشبكة وقواعد الاتصال على Windows.",
-  "tags": ["Windows", "desktop", "network", "firewall"],
-  "search_keywords": ["Y-Apex", "يوسف الحمزي", "مراقبة الشبكة", "جدار الحماية"],
+  "tags": [
+    "Windows",
+    "desktop",
+    "network",
+    "firewall"
+  ],
+  "search_keywords": [
+    "Y-Apex",
+    "يوسف الحمزي",
+    "مراقبة الشبكة",
+    "جدار الحماية"
+  ],
   "version": "0.0.0-preview",
   "min_version": null,
-  "icon": "assets/icon.svg",
+  "icon": "assets/icon.png",
   "documentation": "MOTHER_PANEL_HANDOFF.md",
   "status": "integration_required",
-  "developer_signature": "© يوسف الحمزي — 170477919+yswef@users.noreply.github.com"
+  "developer_signature": "© يوسف الحمزي — yswefalhmzy@gmail.com"
 }

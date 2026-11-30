@@ -18,6 +18,23 @@ jobs:
           dotnet restore
           dotnet build -c Release --no-restore
           dotnet test -c Release --no-build
+      - name: Build Windows UI preview (no service or installer)
+        shell: pwsh
+        run: |
+          dotnet publish src/YApex.UI/YApex.UI.csproj -c Release -r win-x64 --self-contained true -o out/ui-preview
+          if ($LASTEXITCODE -ne 0) { throw "Preview publish failed" }
+          @'
+          Y-Apex UI preview only. This is not the firewall application or a release.
+          There is no login, registration, service, or real network data in this preview.
+          Microsoft Edge WebView2 Runtime is required. Run YApex.UI.exe.
+          '@ | Set-Content out/ui-preview/README-PREVIEW.txt -Encoding UTF8
+      - name: Upload Windows UI preview
+        uses: actions/upload-artifact@v7
+        with:
+          name: Y-Apex-UI-Preview-win-x64
+          path: out/ui-preview/
+          if-no-files-found: error
+          retention-days: 14
       - name: Vulnerable packages
         if: ${{ hashFiles('**/*.sln') != '' }}
         run: dotnet list package --vulnerable --include-transitive
@@ -31,6 +48,18 @@ jobs:
         with:
           name: sbom
           path: sbom
+  html-preview:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+      - name: Check preview and package mapping
+        run: |
+          node --check src/ui/app.mjs
+          node --test tests/ui.test.mjs tests/desktop-ui.test.mjs mother-panel/y-apex/bridge.test.mjs
+          python3 mother-panel/y-apex/verify_map.py
   gitleaks:
     runs-on: ubuntu-latest
     steps:

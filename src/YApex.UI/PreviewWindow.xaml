@@ -1,0 +1,14 @@
+<!-- © ENG.YSWEF — 170477919+yswef@users.noreply.github.com -->
+<Window x:Class="YApex.UI.PreviewWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:wv2="clr-namespace:Microsoft.Web.WebView2.Wpf;assembly=Microsoft.Web.WebView2.Wpf"
+        Title="Y-Apex — معاينة غير متصلة" Width="1280" Height="800"
+        MinWidth="360" MinHeight="500" Background="#0D1015" Loaded="Window_Loaded" Closed="Window_Closed">
+    <Grid>
+        <wv2:WebView2 x:Name="Browser" Visibility="Collapsed" />
+        <TextBlock x:Name="StatusText" Foreground="#EEF1F7" Margin="24" TextAlignment="Center"
+                   HorizontalAlignment="Center" VerticalAlignment="Center" TextWrapping="Wrap"
+                   Text="جارٍ تحميل واجهة المعاينة..." />
+    </Grid>
+</Window>
