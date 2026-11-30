@@ -33,7 +33,7 @@ jobs:
             throw "Preview publish failed with exit code $publishExitCode"
           }
           @'
-          Y-Apex UI preview only. This is not the firewall application or a release.
+          Y-Apex UI preview only. This is not the full firewall application.
           There is no login, registration, service, or real network data in this preview.
           Microsoft Edge WebView2 Runtime is required. Run YApex.UI.exe.
           '@ | Set-Content out/ui-preview/README-PREVIEW.txt -Encoding UTF8
