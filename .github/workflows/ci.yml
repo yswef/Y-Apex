@@ -21,8 +21,17 @@ jobs:
       - name: Build Windows UI preview (no service or installer)
         shell: pwsh
         run: |
-          dotnet publish src/YApex.UI/YApex.UI.csproj -c Release -r win-x64 --self-contained true -o out/ui-preview
-          if ($LASTEXITCODE -ne 0) { throw "Preview publish failed" }
+          $publishOutput = & dotnet publish src/YApex.UI/YApex.UI.csproj -c Release -r win-x64 --self-contained true -o out/ui-preview 2>&1
+          $publishExitCode = $LASTEXITCODE
+          $publishOutput | ForEach-Object { Write-Output "$_" }
+          if ($publishExitCode -ne 0) {
+            $diagnostics = $publishOutput | Where-Object { "$_" -match '(?i)(error|warning|failed|unable|NU[0-9]{4})' } | Select-Object -Last 20
+            foreach ($diagnostic in $diagnostics) {
+              $message = "$diagnostic" -replace '%', '%25' -replace "`r", '%0D' -replace "`n", '%0A'
+              Write-Output "::error::$message"
+            }
+            throw "Preview publish failed with exit code $publishExitCode"
+          }
           @'
           Y-Apex UI preview only. This is not the firewall application or a release.
           There is no login, registration, service, or real network data in this preview.

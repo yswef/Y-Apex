@@ -10,7 +10,7 @@ public partial class PreviewWindow : Window
 {
     private const string Origin = "https://y-apex.local";
     private const string Policy = "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'";
-    private static readonly IReadOnlyDictionary<string, string> Assets = new Dictionary<string, string>(StringComparer.Ordinal)
+    private static readonly Dictionary<string, string> Assets = new Dictionary<string, string>(StringComparer.Ordinal)
     {
         ["/index.html"] = "text/html; charset=utf-8",
         ["/icon.png"] = "image/png",
