@@ -11,7 +11,7 @@
     <ApplicationIcon>../../assets/icons/generated/app.ico</ApplicationIcon>
   </PropertyGroup>
   <ItemGroup>
-    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.2903.40" />
+    <PackageReference Include="Microsoft.Web.WebView2" Version="1.0.4370.26" />
     <ProjectReference Include="../YApex.Core/YApex.Core.csproj" />
     <Content Include="../ui/index.html;../ui/style.css;../ui/app.mjs;../ui/data.mjs;../ui/icon.png" Link="web/%(Filename)%(Extension)" CopyToOutputDirectory="PreserveNewest" CopyToPublishDirectory="PreserveNewest" />
     <Content Include="../../locales/ar.json" Link="locales/ar.json" CopyToOutputDirectory="PreserveNewest" />
